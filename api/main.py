@@ -22,7 +22,7 @@ def create_connections():
         postgres_conn = PostgresConnection(
             user=settings.POSTGRES_USER,
             password=settings.POSTGRES_PASSWORD,
-            db=settings.POSTGRES_DB,
+            database=settings.POSTGRES_DB,
             host=settings.POSTGRES_HOST,
             port=settings.POSTGRES_PORT
         )
@@ -31,10 +31,7 @@ def create_connections():
         postgres_conn = None
     try:        
         kafka_producer = KafkaProducer(config={
-            'bootstrap.servers': settings.KAFKA_BOOTSTRAP_SERVERS,
-            'group.id': settings.KAFKA_GROUP_ID,
-            'auto.offset.reset': settings.KAFKA_AUTO_OFFSET_RESET,
-            'enable.auto.commit': settings.KAFKA_ENABLE_AUTO_COMMIT
+            'bootstrap.servers': settings.KAFKA_BOOTSTRAP_SERVERS
         })
     except Exception as e:
         print(f"Error creating Kafka producer: {e}")
@@ -46,9 +43,9 @@ def create_connections():
         redis_client = None
     try:
         mongo_conn = MongoDBConnection(
-            username=settings.MONGO_INITDB_ROOT_USERNAME,
-            password=settings.MONGO_INITDB_ROOT_PASSWORD,
-            database=settings.MONGO_INITDB_DATABASE
+            
+            uri=f"mongodb://{settings.MONGO_INITDB_ROOT_USERNAME}:{settings.MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017",
+            database_name=settings.MONGO_INITDB_DATABASE
         )
     except Exception as e:
         print(f"Error creating MongoDB connection: {e}")
@@ -67,7 +64,7 @@ def create_connections():
 app = FastAPI()
 
 @app.get("/connections")
-def check_connections():
+async def check_connections(): # Changed to async def
     postgres_conn, kafka_producer, redis_client, mongo_conn, elastic_conn = create_connections()
     try:
         # Check PostgreSQL connection
@@ -76,8 +73,8 @@ def check_connections():
             postgres_conn.close(pg_connection)
         
         # Check Kafka connection
-        kafka_producer.produce(settings.KAFKA_TOPIC, key="test", value="test")
-        kafka_producer.flush()
+        kafka_producer.produce(settings.KAFKA_TOPIC, value="test")
+        kafka_producer.producer.flush()
         
         # Check Redis connection
         redis_client.set("test_key", "test_value")
@@ -88,12 +85,11 @@ def check_connections():
         mongo_conn.connect()
         mongo_conn.disconnect()
         
-        # Check Elasticsearch connection
-        import asyncio
-        loop = asyncio.get_event_loop()
-        loop.run_until_complete(elastic_conn.connect())
-        loop.run_until_complete(elastic_conn.disconnect())
+        # Check Elasticsearch connection (Awaiting the async methods directly)
+        await elastic_conn.connect()
+        await elastic_conn.disconnect()
         
         return {"status": "All connections successful"}
     except Exception as e:
         return {"status": "Connection failed", "error": str(e)}
+        
