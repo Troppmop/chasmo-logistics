@@ -1,0 +1,284 @@
+{
+    "personnel": [
+        {
+            "id": "IDF-P-829104",
+            "rank": "Rav-Seren",
+            "specialization": "Logistics Officer",
+            "unit": "98th Paratroopers Division",
+            "clearance_level": "Secret",
+            "current_status": "Active Duty"
+        },
+        {
+            "id": "IDF-P-774211",
+            "rank": "Samal Rishon",
+            "specialization": "Heavy Equipment Operator",
+            "unit": "Logistics Corps - Southern Command",
+            "clearance_level": "Confidential",
+            "current_status": "Reserve"
+        },
+        {
+            "id": "IDF-P-901233",
+            "rank": "Aluf Mishne",
+            "specialization": "Supply Chain Management",
+            "unit": "General Staff - J4",
+            "clearance_level": "Top Secret",
+            "current_status": "Active Duty"
+        },
+        {
+            "id": "IDF-P-552190",
+            "rank": "Seren",
+            "specialization": "Ordnance Specialist",
+            "unit": "Givati Brigade",
+            "clearance_level": "Secret",
+            "current_status": "Active Duty"
+        },
+        {
+            "id": "IDF-P-110284",
+            "rank": "Rav-Sarnat",
+            "specialization": "Medical Logistics",
+            "unit": "Medical Corps",
+            "clearance_level": "Secret",
+            "current_status": "Active Duty"
+        }
+    ],
+    "weapons_systems": [
+        {
+            "system_id": "WS-MRKV-4",
+            "nomenclature": "Merkava Mark 4M",
+            "category": "Main Battle Tank",
+            "status": "Operational",
+            "last_maintenance_date": "2024-03-12",
+            "assigned_unit": "401st Armored Brigade"
+        },
+        {
+            "system_id": "WS-IRON-D",
+            "nomenclature": "Iron Dome Interceptor Battery",
+            "category": "Air Defense",
+            "status": "Deployment Ready",
+            "last_maintenance_date": "2024-04-01",
+            "assigned_unit": "Air Defense Command"
+        },
+        {
+            "system_id": "WS-SPY-NLOS",
+            "nomenclature": "Spike NLOS",
+            "category": "Anti-Tank Guided Missile",
+            "status": "In Stock",
+            "last_maintenance_date": "2024-01-15",
+            "assigned_unit": "Logistics Depot 650"
+        },
+        {
+            "system_id": "WS-NAMER-APC",
+            "nomenclature": "Namer IFV",
+            "category": "Infantry Fighting Vehicle",
+            "status": "Maintenance",
+            "last_maintenance_date": "2024-04-20",
+            "assigned_unit": "Golani Brigade"
+        },
+        {
+            "system_id": "WS-ATM-2000",
+            "nomenclature": "ATMOS 2000",
+            "category": "Self-Propelled Artillery",
+            "status": "Operational",
+            "last_maintenance_date": "2024-02-28",
+            "assigned_unit": "215th Artillery Brigade"
+        }
+    ],
+    "equipment_inventory": [
+        {
+            "item_id": "EQ-NVG-PVS14",
+            "description": "Night Vision Goggles PVS-14",
+            "quantity": 450,
+            "location_id": "WH-NORTH-01",
+            "condition": "New",
+            "reorder_point": 50
+        },
+        {
+            "item_id": "EQ-BR-VEST-L3",
+            "description": "Ceramic Body Armor Level III",
+            "quantity": 1200,
+            "location_id": "WH-CENTRAL-04",
+            "condition": "Serviceable",
+            "reorder_point": 200
+        },
+        {
+            "item_id": "EQ-COM-PRC152",
+            "description": "Handheld Tactical Radio",
+            "quantity": 320,
+            "location_id": "WH-SOUTH-02",
+            "condition": "Serviceable",
+            "reorder_point": 30
+        },
+        {
+            "item_id": "EQ-MED-IFAK",
+            "description": "Improved First Aid Kit",
+            "quantity": 5000,
+            "location_id": "WH-MED-09",
+            "condition": "New",
+            "reorder_point": 1000
+        },
+        {
+            "item_id": "EQ-GEN-10KW",
+            "description": "Mobile Diesel Generator 10KW",
+            "quantity": 15,
+            "location_id": "WH-NORTH-01",
+            "condition": "Repair Required",
+            "reorder_point": 5
+        }
+    ],
+    "locations": [
+        {
+            "loc_id": "BASE-TEL-NOF",
+            "name": "Tel Nof Airbase",
+            "type": "Air Force Base",
+            "coordinates": {
+                "lat": 31.839,
+                "lng": 34.818
+            },
+            "capacity_level": "High",
+            "security_protocol": "Level 5"
+        },
+        {
+            "loc_id": "DEPOT-650",
+            "name": "Tel HaShomer Logistics Center",
+            "type": "Supply Depot",
+            "coordinates": {
+                "lat": 32.043,
+                "lng": 34.846
+            },
+            "capacity_level": "Maximum",
+            "security_protocol": "Level 4"
+        },
+        {
+            "loc_id": "BASE-REIM",
+            "name": "Camp Re'im",
+            "type": "Division Headquarters",
+            "coordinates": {
+                "lat": 31.385,
+                "lng": 34.46
+            },
+            "capacity_level": "Medium",
+            "security_protocol": "Level 4"
+        },
+        {
+            "loc_id": "PORT-ASH",
+            "name": "Ashdod Port Terminal",
+            "type": "Sea Port / Logistics Node",
+            "coordinates": {
+                "lat": 31.85,
+                "lng": 34.65
+            },
+            "capacity_level": "High",
+            "security_protocol": "Level 3"
+        },
+        {
+            "loc_id": "BASE-SAYARIM",
+            "name": "Sayarim Training Base",
+            "type": "Training Facility",
+            "coordinates": {
+                "lat": 29.98,
+                "lng": 34.82
+            },
+            "capacity_level": "Medium",
+            "security_protocol": "Level 3"
+        }
+    ],
+    "targets_operational": [
+        {
+            "target_id": "TGT-BKR-001",
+            "type": "Hardened Bunker",
+            "priority": "High",
+            "coordinates": {
+                "lat": 31.501,
+                "lng": 34.456
+            },
+            "intel_confidence": 0.85,
+            "status": "Identified"
+        },
+        {
+            "target_id": "TGT-COM-042",
+            "type": "Communication Hub",
+            "priority": "Medium",
+            "coordinates": {
+                "lat": 32.794,
+                "lng": 35.531
+            },
+            "intel_confidence": 0.92,
+            "status": "Surveillance"
+        },
+        {
+            "target_id": "TGT-LAUNCH-09",
+            "type": "Mobile Rocket Launcher",
+            "priority": "Critical",
+            "coordinates": {
+                "lat": 31.252,
+                "lng": 34.281
+            },
+            "intel_confidence": 0.7,
+            "status": "Active"
+        },
+        {
+            "target_id": "TGT-DEPOT-12",
+            "type": "Ammunition Storage",
+            "priority": "High",
+            "coordinates": {
+                "lat": 33.27,
+                "lng": 35.21
+            },
+            "intel_confidence": 0.78,
+            "status": "Identified"
+        },
+        {
+            "target_id": "TGT-TUN-88",
+            "type": "Subterranean Infrastructure",
+            "priority": "High",
+            "coordinates": {
+                "lat": 31.442,
+                "lng": 34.331
+            },
+            "intel_confidence": 0.65,
+            "status": "Validated"
+        }
+    ],
+    "logistics_convoys": [
+        {
+            "convoy_id": "CNV-2024-001",
+            "origin": "DEPOT-650",
+            "destination": "BASE-REIM",
+            "estimated_arrival": "2024-05-10T14:00:00Z",
+            "cargo_manifest_summary": "Medical supplies, Small arms ammunition",
+            "escort_required": true
+        },
+        {
+            "convoy_id": "CNV-2024-002",
+            "origin": "PORT-ASH",
+            "destination": "WH-NORTH-01",
+            "estimated_arrival": "2024-05-12T09:30:00Z",
+            "cargo_manifest_summary": "Replacement parts for Merkava IV",
+            "escort_required": false
+        },
+        {
+            "convoy_id": "CNV-2024-003",
+            "origin": "WH-CENTRAL-04",
+            "destination": "BASE-SAYARIM",
+            "estimated_arrival": "2024-05-11T18:00:00Z",
+            "cargo_manifest_summary": "Standard issue infantry gear",
+            "escort_required": false
+        },
+        {
+            "convoy_id": "CNV-2024-004",
+            "origin": "WH-MED-09",
+            "destination": "BASE-REIM",
+            "estimated_arrival": "2024-05-10T11:00:00Z",
+            "cargo_manifest_summary": "Trauma kits, Blood supply",
+            "escort_required": true
+        },
+        {
+            "convoy_id": "CNV-2024-005",
+            "origin": "DEPOT-650",
+            "destination": "AIR-BASE-NORTH",
+            "estimated_arrival": "2024-05-13T16:00:00Z",
+            "cargo_manifest_summary": "Electronic countermeasures modules",
+            "escort_required": true
+        }
+    ]
+}
