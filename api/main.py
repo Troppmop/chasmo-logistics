@@ -92,4 +92,3 @@ async def check_connections(): # Changed to async def
         return {"status": "All connections successful"}
     except Exception as e:
         return {"status": "Connection failed", "error": str(e)}
-        
