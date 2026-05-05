@@ -127,6 +127,20 @@ services:
     ports:
       - "8000:8000"
 
+  cleaner:
+    build:
+      context: ./cleaner
+      dockerfile: Dockerfile
+    container_name: logistics_cleaner
+    depends_on:
+      broker:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - logistics_net
+
 networks:
   logistics_net:
     driver: bridge
