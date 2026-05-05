@@ -1,0 +1,5 @@
+pydantic-settings==2.14.0
+confluent-kafka==2.14.0
+# Use the stable 2.2 series for 2026 standards
+pandas>=2.2.0,<3.0.0
+numpy>=1.26.0
