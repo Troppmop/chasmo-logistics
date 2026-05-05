@@ -1,3 +1,6 @@
+from contextlib import asynccontextmanager
+from urllib import request
+
 from shared.schemas.convoys import Convoy
 from shared.schemas.equipment import Equipment
 from shared.schemas.personnel import Personnel
@@ -10,10 +13,14 @@ from shared.connections.kafka import KafkaProducer
 from shared.connections.redis import RedisClient
 from shared.connections.mongo import MongoDBConnection
 from shared.connections.elastic import ElasticConnection
+from routes.router import router
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, HTTPException
 
 settings = Settings()  # Load configuration settings from environment variables or .env file
+
+
+
 
 def create_connections():
     # Create connections to all databases and services
@@ -61,8 +68,36 @@ def create_connections():
 
     return postgres_conn, kafka_producer, redis_client, mongo_conn, elastic_conn
 
-app = FastAPI()
+@asynccontextmanager
+async def lifecycle(app: FastAPI):
+    # Create connections on startup
+    postgres_conn, kafka_producer, redis_client, mongo_conn, elastic_conn = create_connections()
+    app.state.postgres = postgres_conn
+    app.state.kafka = kafka_producer
+    app.state.redis = redis_client
+    app.state.mongo = mongo_conn
+    app.state.elastic = elastic_conn
+    yield  # This is where the application runs
+    app.state.postgres = None
+    app.state.kafka = None
+    app.state.redis = None
+    app.state.mongo = None
+    app.state.elastic = None
+    # Close connections on shutdown
+    if postgres_conn:
+        postgres_conn.close_all()
+    if kafka_producer:
+        kafka_producer.producer.flush()
+        kafka_producer.producer.close()
+    if redis_client:
+        redis_client.close()
+    if mongo_conn:
+        mongo_conn.disconnect()
+    if elastic_conn:
+        await elastic_conn.disconnect()
 
+app = FastAPI(lifespan=lifecycle)
+app.include_router(router)  # Include your API routes here (e.g., from routes.personnel import router as personnel_router)
 @app.get("/connections")
 async def check_connections(): # Changed to async def
     postgres_conn, kafka_producer, redis_client, mongo_conn, elastic_conn = create_connections()
@@ -92,3 +127,4 @@ async def check_connections(): # Changed to async def
         return {"status": "All connections successful"}
     except Exception as e:
         return {"status": "Connection failed", "error": str(e)}
+
